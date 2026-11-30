@@ -2,7 +2,7 @@
 # Server
 wg_network_server_ip: "10.10.0.1/24"
 wg_server_listen_port: 51820
-wg_server_private_key: 
+wg_server_private_key:
 
 # Client
 wg_network_client_ip: "10.10.0.2/24"
