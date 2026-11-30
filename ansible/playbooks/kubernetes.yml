@@ -36,7 +36,7 @@
         mode: "0700"
 
 # Deploy Kubernetes cluster with Kubespray
-# - import_playbook: ../../dependencies/kubespray/playbooks/cluster.yml
+- import_playbook: ../../dependencies/kubespray/playbooks/cluster.yml
 
 - name: Configure kubectl
   hosts: kube_control_plane

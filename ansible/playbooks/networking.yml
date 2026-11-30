@@ -11,3 +11,9 @@
   become: true
   roles:
     - caddy
+
+- name: Deploy WireGuard
+  hosts: wireguard-server
+  become: true
+  roles:
+    - wireguard

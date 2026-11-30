@@ -1,6 +1,3 @@
 ---
-caddy_sites:
-  - domains:
-      - 01011101.xyz
-      - www.01011101.xyz
-    upstream: 10.10.10.47:80
+# Caddy
+caddyfile: "Caddyfile-home"

@@ -1,2 +1,4 @@
 ---
+docker_image: ""
+docker_container: ""
 docker_ports: []

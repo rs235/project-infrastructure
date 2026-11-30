@@ -1,26 +1,20 @@
 ---
-- name: Checkout git repository
-  ansible.builtin.git:
-    repo: "{{ git_repository }}"
-    dest: "{{ git_checkout_path }}"
-    version: "{{ git_repository_branch }}"
-    update: true
-
 - name: Deploy .env file
   ansible.builtin.copy:
-    src: .env
-    dest: "{{ git_checkout_path }}/.env"
+    src: "{{ env_file }}"
+    dest: "{{ docker_compose_project_destination }}/.env"
     owner: root
     group: root
-    mode: '0644'
+    mode: '0600'
+  when: deploy_env_file | default(false) | bool
 
 - name: Deploy with Docker Compose
   community.docker.docker_compose_v2:
-    project_src: "{{ git_checkout_path }}"
-    project_name: "{{ docker_compose_project }}"
+    project_src: "{{ docker_compose_project_destination }}"
+    project_name: "{{ docker_compose_project | default(omit) }}"
     state: present
-    pull: "{{ docker_compose_pull }}"
-    build: "{{ docker_compose_build }}"
+    pull: "{{ docker_compose_pull | default('missing') }}"
+    build: "{{ docker_compose_build | default('never') }}"
 
 # - name: Remove unused Docker resources
 #   community.docker.docker_prune:

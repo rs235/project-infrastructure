@@ -1,33 +1,6 @@
 ---
+# Users
 linux_users:
-  - name: rs
-    comment: "Admin Account"
-    group: rs
-    uid: 1001
-    gid: 1001
-    create_home: true
-    home: /home/rs
-    system: false
-    shell: /bin/bash
-    groups:
-      - sudo
-    ssh_key: "{{ ssh_key_rs }}"
-    sudo_nopasswd: true
-
-  - name: ansible
-    comment: "Ansible Automation"
-    group: ansible
-    uid: 1000
-    gid: 1000
-    create_home: true
-    home: /home/ansible
-    system: false
-    shell: /bin/bash
-    groups:
-      - sudo
-    ssh_key: "{{ ssh_key_ansible }}"
-    sudo_nopasswd: true
-
   - name: github-runner
     comment: "GitHub runner service account"
     group: github-runner
@@ -39,17 +12,15 @@ linux_users:
     # shell: /usr/sbin/nologin
     shell: /bin/bash
 
-runner_linux_user: github-runner
-runner_linux_group: github-runner
-
+#GitHub Runner
 github_username: rs235
 github_repo_name: infrastructure
 
+runner_linux_user: github-runner
+runner_linux_group: github-runner
 runner_token: "{{ github_runner_token }}"
-
 runner_url: https://github.com/actions/runner/releases/download/v2.336.0/actions-runner-linux-x64-2.336.0.tar.gz
 runner_checksum: 04cf0be1aff4c3ec3554466c39124ca250e3effd8873bb7e8d68535aa9505d5d
-
 runner_name: infra-home
 runner_group: Default
 runner_labels: self-hosted,infra,home

@@ -1,20 +1,30 @@
 ---
-# Caddy Configuration
-caddy_sites:
-  - domains:
-      - aws.01011101.xyz
-      - www.aws.01011101.xyz
-    upstream: 127.0.0.1:8080
+# Caddy
+caddyfile: "Caddyfile-AWS"
 
-# Dockerized Service Configuration
-# docker_image: "docker.io/rs235/website:1792481759"
-# docker_container: project-website
-# docker_ports:
-#   - "127.0.0.1:8080:8080"
-
-git_repository: "https://github.com/rs235/project-website"
-git_checkout_path: "/home/ansible/website"
-git_repository_branch: "main"
+# Docker Compose
+docker_compose_project_destination: "/home/ansible/website"
 docker_compose_pull: always
 docker_compose_build: always
 docker_compose_project: "photo-portfolio-website"
+
+deploy_env_file: true
+env_file: ".env"
+
+# Git
+git_repository: "https://github.com/rs235/project-website"
+git_repository_branch: "main"
+git_checkout_path: "{{ docker_compose_project_destination }}"
+
+# WireGuard
+
+# Server
+wg_network_server_ip: "10.10.0.1/24"
+wg_server_listen_port: 51820
+
+# Client
+wg_network_client_ip: "10.10.0.2/24"
+wg_server_public_ip: "78.10.223.132"
+wg_persistent_keepalive: 25
+
+wg_config_file: server_wg0.conf.j2

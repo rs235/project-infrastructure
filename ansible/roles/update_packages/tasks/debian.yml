@@ -1,0 +1,15 @@
+---
+- name: Update all packages to their latest version
+  ansible.builtin.apt:
+    name: "*"
+    state: latest
+    update_cache: true
+
+- name: Check if reboot is required
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: reboot_required_file
+
+- name: Set reboot requirement fact
+  ansible.builtin.set_fact:
+    reboot_required: "{{ reboot_required_file.stat.exists }}"

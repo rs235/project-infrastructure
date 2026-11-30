@@ -23,7 +23,7 @@
     name: "{{ user.name }}"
     comment: "{{ user.comment | default(omit, true) }}"
     uid: "{{ user.uid | default(omit, true) }}"
-    group: "{{ user.group }}"  # Set user's primary group
+    group: "{{ user.group }}"
     create_home: "{{ user.create_home | default(true) }}"
     home: "{{ user.home | default(omit, true) }}"
     system: "{{ user.system | default(false) }}"  # Select between normal and system user types.
@@ -57,4 +57,4 @@
   loop: "{{ linux_users }}"
   loop_control:
     loop_var: user
-  when: user.ssh_key is defined  # Run this task only if SSH key is defined.
+  when: user.ssh_key is defined

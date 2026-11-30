@@ -1,0 +1,3 @@
+---
+updater_disk_usage_threshold: 80
+updater_inode_usage_threshold: 80

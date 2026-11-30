@@ -1,0 +1,7 @@
+---
+- name: Update all hosts
+  hosts: all
+  become: true
+  roles:
+    - update_packages
+    - linux_healthcheck

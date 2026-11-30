@@ -1,0 +1,8 @@
+[Interface]
+Address = "{{ wg_network_server_ip }}" 
+ListenPort = "{{ wg_server_listen_port }}"
+PrivateKey = "{{ wg_server_private_key }}"
+
+[Peer]
+PublicKey = "{{ wg_client_public_key }}"
+AllowedIPs = "{{ wg_client_ip/mask }}"
