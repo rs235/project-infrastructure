@@ -1,6 +1,6 @@
 ---
 # Caddy
-caddyfile: "Caddyfile-AWS"
+caddyfile: "Caddyfile-aws"
 
 # Docker Compose
 docker_compose_project_destination: "/home/ansible/website"
@@ -17,14 +17,11 @@ git_repository_branch: "main"
 git_checkout_path: "{{ docker_compose_project_destination }}"
 
 # WireGuard
+wg_config_file: client_wg0.conf.j2
 
-# Server
-wg_network_server_ip: "10.10.0.1/24"
-wg_server_listen_port: 51820
+wg_network_client_ip: "10.0.0.2/24"
 
-# Client
-wg_network_client_ip: "10.10.0.2/24"
 wg_server_public_ip: "78.10.223.132"
+wg_server_listen_port: 51820
+wg_allowed_ips: 10.0.0.0/24
 wg_persistent_keepalive: 25
-
-wg_config_file: server_wg0.conf.j2
