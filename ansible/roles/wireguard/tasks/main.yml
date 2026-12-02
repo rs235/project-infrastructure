@@ -38,6 +38,7 @@
     owner: root
     group: root
     mode: "0600"
+  no_log: true
   notify: Restart WireGuard
 
 - name: Enable and start WireGuard

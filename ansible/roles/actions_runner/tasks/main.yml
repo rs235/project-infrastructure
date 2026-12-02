@@ -27,7 +27,6 @@
     state: directory
     owner: "{{ runner_linux_user }}"
     group: "{{ runner_linux_group }}"
-    # mode: "0750" remove if working without
     recurse: true
 
 - name: Configure runner
