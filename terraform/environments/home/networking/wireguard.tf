@@ -5,7 +5,7 @@ module "wireguard" {
 
   name = "wireguard"
 
-  vm_id = 154
+  vm_id = 155
 
   target_node = module.common.proxmox.node
 
@@ -38,7 +38,7 @@ module "wireguard" {
 
   # cloud-init
 
-  address = "10.10.10.54/24"
+  address = "10.10.10.55/24"
 
   gateway = module.common.cloud-init.gateway
 
