@@ -15,6 +15,9 @@ all:
             caddy:
               ansible_host: caddy.home.arpa
 
+            wireguard:
+              ansible_host: wireguard.home.arpa
+
         # Self hosted services
         services:
           hosts:
