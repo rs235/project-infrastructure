@@ -9,7 +9,7 @@ docker_compose_build: always
 docker_compose_project: "photo-portfolio-website"
 
 deploy_env_file: true
-env_file: ".env"
+env_file: ".env-aws-website"
 
 # Git
 git_repository: "https://github.com/rs235/project-website"
