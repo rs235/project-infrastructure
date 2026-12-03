@@ -39,6 +39,13 @@ module "sg" {
   }
 
   egress_rules = {
+    vpn = {
+      description = "WireGuard port"
+      from_port   = 51820
+      to_port     = 51820
+      protocol    = "udp"
+      cidr_ipv4   = "78.10.223.132/32"
+    }
     http = {
       description = "HTTP for APT"
       from_port   = 80
