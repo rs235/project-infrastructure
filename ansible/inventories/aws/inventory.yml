@@ -13,4 +13,4 @@ all:
         ec2:
           hosts:
             project_website:
-              ansible_host: ec2-51-20-75-127.eu-north-1.compute.amazonaws.com
+              ansible_host: ec2-13-60-235-165.eu-north-1.compute.amazonaws.com
