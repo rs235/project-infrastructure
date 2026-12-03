@@ -9,7 +9,6 @@
       - podman-docker
       - containerd
       - runc
-    autoremove: true
     purge: true
     state: absent
     lock_timeout: 600
@@ -53,6 +52,13 @@
     owner: root
     group: root
     mode: "0644"
+  register: docker_repository
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    lock_timeout: 600
+  when: docker_repository.changed
 
 - name: Install latest version of Docker
   ansible.builtin.apt:
