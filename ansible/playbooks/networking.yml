@@ -7,7 +7,7 @@
     - linux_users
 
 - name: Deploy WireGuard
-  hosts: wireguard-server
+  hosts: wireguard
   become: true
   roles:
     - wireguard
