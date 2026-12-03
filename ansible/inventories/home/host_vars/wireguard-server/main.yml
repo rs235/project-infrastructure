@@ -2,7 +2,7 @@
 # WireGuard
 wg_config_file: server_wg0.conf.j2
 
-wg_network_server_ip: "10.0.0.1/24"
+wg_network_server_ip: "10.100.0.1/24"
 wg_server_listen_port: 51820
 
-wg_allowed_ips: "10.0.0.2/32"
+wg_allowed_ips: "10.100.0.2/32"
