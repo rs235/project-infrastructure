@@ -23,5 +23,5 @@ wg_network_client_ip: "10.100.0.2/24"
 
 wg_server_public_ip: "78.10.223.132"
 wg_server_listen_port: 51820
-wg_allowed_ips: "10.100.0.0/24, 10.10.10./32"
+wg_allowed_ips: "10.100.0.0/24, 10.10.10.47/32"
 wg_persistent_keepalive: 25
