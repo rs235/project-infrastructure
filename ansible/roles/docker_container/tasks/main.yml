@@ -1,8 +1,4 @@
 ---
-# - name: Pull Docker Image
-#   community.docker.docker_image_pull:
-#     name: "{{ docker_image }}"
-
 - name: Run Docker Image
   community.docker.docker_container:
     name: "{{ docker_container }}"

@@ -1,0 +1,10 @@
+---
+- name: Check for failed systemd services
+  ansible.builtin.command:
+    cmd: systemctl --failed --type=service --no-legend
+  register: failed_services_output
+  changed_when: false
+
+- name: Set number of failed services fact
+  ansible.builtin.set_fact:
+    failed_services: "{{ failed_services_output.stdout_lines | length }}"

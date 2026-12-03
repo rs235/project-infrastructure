@@ -1,0 +1,24 @@
+---
+- name: Find filesystems with disk usage above threshold
+  ansible.builtin.shell:
+    cmd: >-
+      df -P -l -x tmpfs -x devtmpfs -x overlay -x squashfs -x efivarfs |
+      awk "NR > 1 && $5+0 > {{ updater_disk_usage_threshold }} {print $0}"
+  register: disk_usage_warning
+  changed_when: false
+
+- name: Set number of filesystems above disk threshold
+  ansible.builtin.set_fact:
+    filesystems_above_disk_threshold: "{{ disk_usage_warning.stdout_lines | length }}"
+
+- name: Find filesystems with inode usage above threshold
+  ansible.builtin.shell:
+    cmd: >-
+      df -Pi -l -x tmpfs -x devtmpfs -x overlay -x squashfs -x efivarfs |
+      awk "NR > 1 && $5+0 > {{ updater_inode_usage_threshold }} {print $0}"
+  register: inode_usage_warning
+  changed_when: false
+
+- name: Set number of filesystems above inode threshold
+  ansible.builtin.set_fact:
+    filesystems_above_inode_threshold: "{{ inode_usage_warning.stdout_lines | length }}"

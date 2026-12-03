@@ -23,7 +23,7 @@
     name: "{{ user.name }}"
     comment: "{{ user.comment | default(omit, true) }}"
     uid: "{{ user.uid | default(omit, true) }}"
-    group: "{{ user.group }}"  # Set user's primary group
+    group: "{{ user.group }}"
     create_home: "{{ user.create_home | default(true) }}"
     home: "{{ user.home | default(omit, true) }}"
     system: "{{ user.system | default(false) }}"  # Select between normal and system user types.
@@ -49,7 +49,7 @@
   when:
     - user.sudo_nopasswd | default(false)
 
-- name: Install SSH key
+- name: Install SSH public key
   ansible.posix.authorized_key:
     user: "{{ user.name }}"
     key: "{{ user.ssh_key }}"
@@ -57,4 +57,5 @@
   loop: "{{ linux_users }}"
   loop_control:
     loop_var: user
-  when: user.ssh_key is defined  # Run this task only if SSH key is defined.
+  when: user.ssh_key is defined
+  no_log: true

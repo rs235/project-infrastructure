@@ -1,0 +1,5 @@
+01011101.xyz, www.01011101.xyz {
+        reverse_proxy 127.0.0.1:8080 78.10.223.132:80 {
+            lb_policy round_robin
+        }
+}

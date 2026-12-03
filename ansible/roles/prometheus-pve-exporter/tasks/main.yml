@@ -44,5 +44,6 @@
     owner: pve-exporter
     group: pve-exporter
     mode: "0540"
+  no_log: true
   notify:
     - Systemd restart pve-exporter

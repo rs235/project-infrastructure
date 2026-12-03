@@ -1,0 +1,14 @@
+---
+- name: Load systemd tasks
+  ansible.builtin.import_tasks: systemd.yml
+
+- name: Load filesystem tasks
+  ansible.builtin.import_tasks: filesystem.yml
+
+- name: Display summary
+  ansible.builtin.debug:
+    msg: |
+      Summary:
+      Number of failed systemd services: {{ failed_services }}
+      Number of disks above inode threshold: {{ filesystems_above_inode_threshold }}
+      Number of disks above fill threshold: {{ filesystems_above_disk_threshold }}

@@ -1,33 +1,6 @@
 ---
+# Users
 linux_users:
-  - name: rs
-    comment: "Admin Account"
-    group: rs
-    uid: 1001
-    gid: 1001
-    create_home: true
-    home: /home/rs
-    system: false
-    shell: /bin/bash
-    groups:
-      - sudo
-    ssh_key: "{{ ssh_key_rs }}"
-    sudo_nopasswd: true
-
-  - name: ansible
-    comment: "Ansible Automation"
-    group: ansible
-    uid: 1000
-    gid: 1000
-    create_home: true
-    home: /home/ansible
-    system: false
-    shell: /bin/bash
-    groups:
-      - sudo
-    ssh_key: "{{ ssh_key_ansible }}"
-    sudo_nopasswd: true
-
   - name: pve-exporter
     comment: "prometheus-pve-exporter service account"
     group: pve-exporter
@@ -35,4 +8,5 @@ linux_users:
     system: true
     shell: /usr/sbin/nologin
 
+# PVE Exporter
 pve_exporter_version: 3.10.1

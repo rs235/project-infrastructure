@@ -1,0 +1,17 @@
+---
+- name: Update all packages to their latest version
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+    update_cache: true
+
+- name: Check if reboot is required
+  ansible.builtin.command:
+    cmd: needs-restarting -r
+  register: reboot_required_check
+  failed_when: reboot_required_check.rc not in [0, 1]
+  changed_when: false
+
+- name: Set reboot requirement fact
+  ansible.builtin.set_fact:
+    reboot_required: "{{ reboot_required_check.rc == 1 }}"
