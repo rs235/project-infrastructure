@@ -27,6 +27,7 @@
         dest: "{{ git_checkout_path }}"
         version: "{{ git_repository_branch }}"
         update: true
+        force: true
 
     - name: Deploy with Docker Compose
       ansible.builtin.include_role:
