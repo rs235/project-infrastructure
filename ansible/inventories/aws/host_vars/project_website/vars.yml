@@ -1,6 +1,6 @@
 ---
 # Caddy
-caddyfile: "Caddyfile-aws"
+caddyfile: "Caddyfile-aws.j2"
 
 # Docker Compose
 docker_compose_project_destination: "/home/ansible/website"
