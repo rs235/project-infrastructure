@@ -17,7 +17,7 @@
     lock_timeout: 600
 
 - name: Deploy Caddyfile
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: "{{ caddyfile }}"
     dest: /etc/caddy/Caddyfile
     owner: root

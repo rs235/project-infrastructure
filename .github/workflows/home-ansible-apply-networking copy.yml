@@ -1,0 +1,25 @@
+---
+name: Home - Maintenance
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ansible-apply-networking:
+    uses: ./.github/workflows/reusable-ansible-apply.yml
+    with:
+      working-directory: ansible
+      concurrency-group: home-maintenance
+      runner: '["self-hosted", "Linux", "X64", "infra", "home"]'
+      environment: home
+      ansible-playbook: maintenance
+      ansible-inventory-group: all
+
+    secrets:
+      ansible_ssh_private_key: ${{ secrets.HOME_ANSIBLE_SSH_PRIVATE_KEY }}
+      ansible_vault_password: ${{ secrets.HOME_ANSIBLE_VAULT_PASSWORD }}
