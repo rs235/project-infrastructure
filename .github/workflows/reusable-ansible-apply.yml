@@ -43,6 +43,7 @@ jobs:
   reusable-ansible-apply:
     name: Ansible Apply
     runs-on: ${{ fromJSON(inputs.runner) }}
+    timeout-minutes: 30
     permissions:
       contents: read
 
